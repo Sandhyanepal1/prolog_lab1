@@ -1,0 +1,102 @@
+%male facts
+male(robert).
+male(john).
+male(david).
+male(peter).
+male(peter).
+male(bob).
+male(charlie).
+male(edward).
+
+%female facts
+female(linda).
+female(mary).
+female(helen).
+female(susan).
+female(alice).
+female(diana).
+
+%Parent Facts
+parent(robert,john).
+parent(linda,john).
+parent(robert,david).
+parent(linda,david).
+parent(robert,peter).
+parent(linda,peter).
+parent(john,alice).
+parent(mary,alice).
+parent(john,bob).
+parent(mary,bob).
+parent(david,charlie).
+parent(helen,charlie).
+parent(david,diana).
+parent(helen,diana).
+parent(susan,edward).
+parent(peter,edward).
+
+%Marriage facts
+married(robert,linda).
+married(john,mary).
+married(david,helen).
+married(peter,susan).
+
+%Father fact
+father(X,Y) :-
+    male(X),
+    parent(X,Y).
+
+%Mother fact
+mother(X,Y) :-
+    female(X),
+    parent(X,Y).
+
+%Child fact
+child(X,Y) :-
+    parent(Y,X).
+
+%Grandparent fact
+grandparent(X,Y) :-
+    parent(X,Z),
+    parent(Z,Y).
+
+%Siblings fact
+sibling(X,Y) :-
+    parent(P,X),
+    parent(P,Y),
+    X\=Y.
+
+%Spouse fact
+spouse(X,Y) :-
+    married(X,Y),
+    married(Y,X).
+
+%Uncle fact
+uncle(X,Y) :-
+    male(X),
+    parent(P,Y),
+    sibling(X,P).
+
+%Aunt fact
+aunt(X,Y) :-
+    female(X),
+    parent(P,Y),
+    sibling(S,P),
+    spouse(X,S).
+
+/*OUTPUT
+?- father(X,john).
+X = robert.
+
+?- mother(X,john).
+X = linda.
+
+?- grandparent(robert,alice).
+true.
+
+?- sibling(john,david).
+true.
+
+?- uncle(X,alice).
+X = david ;
+X = peter.
+*/
